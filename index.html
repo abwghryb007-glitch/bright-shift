@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برايت شفت | Bright Shift — مغسلة ملابس حي لبن، الرياض</title>
+  <meta name="description" content="تطبيق برايت شفت لمغسلة الملابس في الرياض - حي لبن. حدد عدد ملابسك، اختر نوع الغسيل، وجدول الاستلام والتوصيل من باب بيتك." />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="برايت شفت" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --border: #e2e8f0;
+      --placeholder: #94a3b8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --border: #334155;
+        --placeholder: #64748b;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Tahoma", "Arial", sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .brand-gradient {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    }
+    .brand-soft {
+      background: rgba(13, 148, 136, 0.12);
+      color: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      .brand-soft {
+        background: rgba(45, 212, 191, 0.14);
+        color: #5eead4;
+      }
+    }
+    .dark .brand-soft {
+      background: rgba(45, 212, 191, 0.14);
+      color: #5eead4;
+    }
+    .tab-active {
+      color: #0d9488;
+      font-weight: 700;
+    }
+    .dark .tab-active {
+      color: #2dd4bf;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeSlide 0.2s ease-out;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .toast-enter {
+      animation: popIn 0.2s ease-out;
+    }
+    .stepper-line {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      left: 16px;
+      height: 3px;
+      z-index: 0;
+    }
+    .btn-press:active { transform: scale(0.96); }
+    input, select, textarea {
+      color: var(--foreground);
+      background-color: var(--background);
+    }
+    input::placeholder, textarea::placeholder {
+      color: var(--placeholder);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-24">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-right min-w-0 btn-press">
+        <div class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/>
+            <path d="m12 12 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base font-extrabold tracking-tight text-[var(--foreground)] truncate leading-tight">برايت شفت</h1>
+            <span class="text-xs font-semibold text-[#0d9488] hidden sm:inline">Bright Shift</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] flex items-center gap-1 truncate">
+            <svg class="w-3.5 h-3.5 shrink-0 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span id="header-zone" class="truncate">الرياض، حي لبن</span>
+          </p>
+        </div>
+      </button>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="install-app-btn" onclick="triggerInstallApp()" class="hidden text-xs px-2.5 py-2 rounded-lg brand-soft font-bold transition flex items-center gap-1 btn-press" title="تثبيت التطبيق على جهازك">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>تثبيت</span>
+        </button>
+
+        <button id="owner-toggle-btn" onclick="switchTab('owner')" class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[#0d9488] transition flex items-center gap-1.5 btn-press" title="لوحة مالك المغسلة">
+          <svg class="w-4 h-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          <span class="hidden sm:inline font-semibold">لوحة المالك</span>
+        </button>
+
+        <button onclick="switchTab('cart')" class="relative text-xs px-3 py-2 rounded-lg brand-gradient text-white font-semibold flex items-center gap-1.5 shadow-sm btn-press" id="header-cart-btn">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span class="tabular-nums" id="header-cart-count">0</span>
+          <span class="hidden sm:inline">قطعة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 pt-4 pb-6 space-y-5">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="space-y-5 view-enter">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl brand-gradient text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-xl space-y-3">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/20 backdrop-blur px-2.5 py-1 rounded-full">
+            <span>خدمة استلام وتوصيل في حي لبن</span>
+            <span>•</span>
+            <span>الرياض</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">ملابسك نظيفة ومكوية لعند باب بيتك</h2>
+          <p class="text-sm text-white/90 leading-relaxed">حدد عدد ملابسك في ثوانٍ، اختر نوع الغسيل أو الكوي أو الدراي كلين، ومندوب برايت شفت يستلمها منك داخل حي لبن ويعيدها برائحة منعشة وتغليف فاخر.</p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button onclick="switchTab('order')" class="bg-white text-[#0f766e] font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm hover:bg-slate-50 transition btn-press">
+              ابدأ طلبك الآن
+            </button>
+            <button onclick="switchTab('packages')" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold text-sm px-4 py-2.5 rounded-xl transition btn-press">
+              الباقات الشهرية
+            </button>
+          </div>
+        </div>
+        <!-- Decorative bubbles -->
+        <div class="hidden sm:block absolute -left-8 -bottom-8 w-44 h-44 rounded-full bg-white/10"></div>
+        <div class="hidden sm:block absolute left-20 -top-10 w-28 h-28 rounded-full bg-white/10"></div>
+      </div>
+
+      <!-- Quick Stats / Highlights -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-base sm:text-lg font-extrabold text-[#0d9488] tabular-nums">24 ساعة</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">تسليم قياسي</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-base sm:text-lg font-extrabold text-[#0d9488] tabular-nums">6 ساعات</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">خدمة مستعجلة</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-base sm:text-lg font-extrabold text-[#0d9488] tabular-nums">مجاناً</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">التوصيل فوق 49 ر.س</div>
+        </div>
+      </div>
+
+      <!-- Promo Code Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="text-xs font-bold text-[#0d9488]">عرض خاص لأهالي حي لبن</div>
+          <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">خصم 20% على أول طلب عبر التطبيق</div>
+          <div class="text-xs text-[var(--muted-foreground)]">استخدم الكود عند إتمام الطلب في السلة</div>
+        </div>
+        <button onclick="copyPromo()" class="px-3.5 py-2 rounded-xl border border-dashed border-[#0d9488] brand-soft font-mono font-bold text-sm flex items-center gap-2 btn-press">
+          <span>BRIGHT20</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Categories Grid -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[var(--foreground)]">الخدمات والأقسام</h3>
+          <button onclick="switchTab('order')" class="text-xs font-semibold text-[#0d9488] hover:underline">عرض جميع الأسعار</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="home-categories"></div>
+      </div>
+
+      <!-- How it works -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <h3 class="text-base font-bold text-[var(--foreground)]">كيف يعمل تطبيق برايت شفت؟</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="flex sm:flex-col items-start sm:items-center sm:text-center gap-3">
+            <div class="w-9 h-9 rounded-full brand-soft font-extrabold text-sm flex items-center justify-center shrink-0 tabular-nums">1</div>
+            <div>
+              <div class="font-bold text-sm text-[var(--foreground)]">حدد عدد ملابسك</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">اختر الأصناف والكميات ونوع الغسيل أو الكوي بضغطة واحدة.</div>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-start sm:items-center sm:text-center gap-3">
+            <div class="w-9 h-9 rounded-full brand-soft font-extrabold text-sm flex items-center justify-center shrink-0 tabular-nums">2</div>
+            <div>
+              <div class="font-bold text-sm text-[var(--foreground)]">نستلم من باب بيتك</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">حدد شارعك ووقتك المناسب داخل حي لبن بالرياض.</div>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-start sm:items-center sm:text-center gap-3">
+            <div class="w-9 h-9 rounded-full brand-soft font-extrabold text-sm flex items-center justify-center shrink-0 tabular-nums">3</div>
+            <div>
+              <div class="font-bold text-sm text-[var(--foreground)]">توصيل نظيف ومغلف</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">تتبع حالة طلبك لحظياً حتى يصلك مكوياً ومعطراً.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Order Preview on Home -->
+      <div id="home-active-order" class="hidden"></div>
+    </section>
+
+    <!-- VIEW: ORDER (CLOTHES COUNTER) -->
+    <section id="view-order" class="hidden space-y-4 view-enter">
+      <div class="space-y-1">
+        <h2 class="text-lg font-extrabold text-[var(--foreground)]">حدد عدد ملابسك</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">اختر نوع الخدمة ثم اضغط (+) لإضافة عدد القطع من كل صنف.</p>
+      </div>
+
+      <!-- Service Type Selector -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-2.5">
+        <div class="text-xs font-bold text-[var(--muted-foreground)]">نوع الخدمة الأساسية</div>
+        <div class="grid grid-cols-3 gap-2" id="service-type-buttons"></div>
+        <label class="flex items-center justify-between gap-3 pt-2 border-t border-[var(--border)] cursor-pointer">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 flex items-center justify-center shrink-0 text-sm">⚡</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[var(--foreground)]">خدمة مستعجلة (6 ساعات)</div>
+              <div class="text-xs text-[var(--muted-foreground)]">زيادة 50% على سعر القطعة</div>
+            </div>
+          </div>
+          <input type="checkbox" id="express-toggle" onchange="toggleExpress()" class="w-4 h-4 accent-[#0d9488] shrink-0" />
+        </label>
+      </div>
+
+      <!-- Search & Category Pills -->
+      <div class="space-y-2.5">
+        <div class="relative">
+          <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute right-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="item-search" type="text" oninput="renderItems()" placeholder="ابحث عن صنف (ثوب، شماغ، عباية، بطانية...)" class="w-full pr-9 pl-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm focus:outline-none focus:border-[#0d9488]" />
+        </div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills"></div>
+      </div>
+
+      <!-- Total Clothes Quick Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+        <div class="text-[var(--muted-foreground)]">
+          عدد القطع المحددة: <span id="order-piece-count" class="font-bold text-[var(--foreground)] tabular-nums">0</span> قطعة
+        </div>
+        <button onclick="clearCart()" id="clear-cart-link" class="hidden text-red-500 font-semibold hover:underline">إفراغ الاختيارات</button>
+      </div>
+
+      <!-- Items Grid -->
+      <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Extra Preferences -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-[var(--foreground)]">تفضيلات إضافية للغسيل</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs" id="preferences-list"></div>
+      </div>
+
+      <!-- Sticky Floating Summary inside Order View -->
+      <div id="order-floating-bar" class="hidden sticky bottom-20 z-20">
+        <div class="bg-[var(--card)] border-2 border-[#0d9488] rounded-2xl p-3 shadow-lg flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">
+              <span id="float-count" class="font-bold text-[var(--foreground)] tabular-nums">0</span> قطعة • <span id="float-service">غسيل وكوي</span>
+            </div>
+            <div class="text-base font-extrabold text-[#0d9488] tabular-nums" id="float-total">0 ر.س</div>
+          </div>
+          <button onclick="switchTab('cart')" class="brand-gradient text-white text-sm font-bold px-5 py-2.5 rounded-xl shrink-0 shadow-sm btn-press">
+            مراجعة الطلب
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CART & CHECKOUT -->
+    <section id="view-cart" class="hidden space-y-4 view-enter">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-[var(--foreground)]">سلة الملابس وإتمام الطلب</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">راجع عدد القطع وحدد موقع الاستلام داخل حي لبن.</p>
+        </div>
+        <button onclick="switchTab('order')" class="text-xs font-semibold text-[#0d9488] hover:underline shrink-0">+ إضافة ملابس</button>
+      </div>
+
+      <div id="cart-empty" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full brand-soft flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+        </div>
+        <div class="font-bold text-base text-[var(--foreground)]">السلة فارغة حالياً</div>
+        <p class="text-xs text-[var(--muted-foreground)]">ابدأ بتحديد عدد ملابسك لنحسب لك التكلفة فوراً.</p>
+        <button onclick="switchTab('order')" class="brand-gradient text-white font-bold text-sm px-6 py-2.5 rounded-xl btn-press">اختيار الملابس</button>
+      </div>
+
+      <div id="cart-content" class="space-y-4">
+        <!-- Selected Items List -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">القطع المحددة (<span id="cart-total-pieces" class="tabular-nums">0</span> قطعة)</h3>
+            <span id="cart-service-label" class="text-xs font-semibold brand-soft px-2 py-0.5 rounded-full">غسيل وكوي</span>
+          </div>
+          <div id="cart-items-list" class="divide-y divide-[var(--border)]"></div>
+        </div>
+
+        <!-- Promo Code -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <label class="text-xs font-bold text-[var(--foreground)] block">كود الخصم</label>
+          <div class="flex gap-2">
+            <input id="promo-input" type="text" placeholder="مثال: BRIGHT20" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--border)] text-sm font-mono uppercase focus:outline-none focus:border-[#0d9488]" />
+            <button onclick="applyPromo()" class="px-4 py-2 rounded-xl bg-[#0d9488] text-white text-sm font-bold shrink-0 btn-press">تطبيق</button>
+          </div>
+          <p id="promo-msg" class="text-xs hidden"></p>
+        </div>
+
+        <!-- Delivery Details Form -->
+        <form id="checkout-form" onsubmit="submitOrder(event)" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+          <h3 class="text-sm font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-2">بيانات الاستلام والتوصيل — حي لبن</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">اسم العميل *</label>
+              <input id="cust-name" type="text" required placeholder="مثال: محمد العتيبي" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] text-sm focus:outline-none focus:border-[#0d9488]" />
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">رقم الجوال *</label>
+              <input id="cust-phone" type="tel" required placeholder="05xxxxxxxx" pattern="^05[0-9]{8}$" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] text-sm tabular-nums text-left dir-ltr focus:outline-none focus:border-[#0d9488]" style="direction:ltr;text-align:right;" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">الشارع / المنطقة داخل حي لبن *</label>
+              <select id="cust-zone" required class="w-full px-3 py-2 rounded-xl border border-[var(--border)] text-sm focus:outline-none focus:border-[#0d9488]">
+                <option value="طريق طيبة الرئيسي">حي لبن — طريق طيبة الرئيسي</option>
+                <option value="شارع نجران">حي لبن — شارع نجران</option>
+                <option value="طريق ينبع">حي لبن — طريق ينبع</option>
+                <option value="شارع الدمام">حي لبن — شارع الدمام</option>
+                <option value="طريق الشفا">حي لبن — طريق الشفا</option>
+                <option value="شارع عسير">حي لبن — شارع عسير</option>
+                <option value="لبن الغربي">حي لبن الغربي</option>
+                <option value="لبن الشرقي">حي لبن الشرقي</option>
+                <option value="ظهرة لبن - الشارع العام">ظهرة لبن — الشارع العام</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">رقم العمارة / الفيلا والشقة *</label>
+              <input id="cust-address" type="text" required placeholder="مثال: فيلا 14، بوابة جانبية" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] text-sm focus:outline-none focus:border-[#0d9488]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">يوم الاستلام</label>
+              <select id="pickup-day" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] text-sm focus:outline-none focus:border-[#0d9488]">
+                <option value="اليوم">اليوم</option>
+                <option value="غداً">غداً</option>
+                <option value="بعد غد">بعد غد</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">فترة الاستلام</label>
+              <select id="pickup-slot" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] text-sm focus:outline-none focus:border-[#0d9488]">
+                <option value="صباحاً (9:00 - 12:00)">صباحاً (9:00 - 12:00)</option>
+                <option value="ظهراً (12:00 - 4:00)">ظهراً (12:00 - 4:00)</option>
+                <option value="مساءً (4:00 - 8:00)" selected>مساءً (4:00 - 8:00)</option>
+                <option value="ليلاً (8:00 - 11:00)">ليلاً (8:00 - 11:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="space-y-2 pt-1">
+            <label class="text-xs text-[var(--muted-foreground)] block">طريقة الدفع (معاينة تجريبية)</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="payment-options"></div>
+          </div>
+
+          <div>
+            <label class="text-xs text-[var(--muted-foreground)] block mb-1">ملاحظات للمغسلة أو المندوب</label>
+            <textarea id="cust-notes" rows="2" placeholder="مثال: بقعة قهوة على الثوب الأبيض، يرجى عدم استخدام معطر قوي..." class="w-full px-3 py-2 rounded-xl border border-[var(--border)] text-sm focus:outline-none focus:border-[#0d9488]"></textarea>
+          </div>
+
+          <!-- Price Summary -->
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2 text-sm">
+            <div class="flex justify-between text-[var(--muted-foreground)]">
+              <span>مجموع الملابس (<span id="sum-count" class="tabular-nums">0</span> قطعة)</span>
+              <span id="sum-subtotal" class="tabular-nums">0.00 ر.س</span>
+            </div>
+            <div id="sum-express-row" class="hidden flex justify-between text-amber-600 text-xs">
+              <span>رسوم الخدمة المستعجلة (6 ساعات)</span>
+              <span id="sum-express" class="tabular-nums">0.00 ر.س</span>
+            </div>
+            <div id="sum-extras-row" class="hidden flex justify-between text-[var(--muted-foreground)] text-xs">
+              <span>تفضيلات إضافية</span>
+              <span id="sum-extras" class="tabular-nums">0.00 ر.س</span>
+            </div>
+            <div id="sum-discount-row" class="hidden flex justify-between text-emerald-600">
+              <span>خصم الكوبون (<span id="sum-promo-code" class="font-mono"></span>)</span>
+              <span id="sum-discount" class="tabular-nums">-0.00 ر.س</span>
+            </div>
+            <div class="flex justify-between text-[var(--muted-foreground)]">
+              <span>رسوم الاستلام والتوصيل (حي لبن)</span>
+              <span id="sum-delivery" class="tabular-nums">10.00 ر.س</span>
+            </div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>شامل ضريبة القيمة المضافة (15%)</span>
+              <span id="sum-vat" class="tabular-nums">0.00 ر.س</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-[var(--border)] text-base font-extrabold text-[var(--foreground)]">
+              <span>الإجمالي النهائي</span>
+              <span id="sum-total" class="text-[#0d9488] tabular-nums">0.00 ر.س</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full brand-gradient text-white font-extrabold text-base py-3.5 rounded-xl shadow-md hover:opacity-95 transition btn-press">
+            تأكيد الطلب الآن
+          </button>
+          <p class="text-xs text-center text-[var(--muted-foreground)]">تنبيه: هذه نسخة تجريبية تفاعلية محفوظة داخل متصفحك لإظهار تجربة التطبيق.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW: ORDERS & TRACKING -->
+    <section id="view-orders" class="hidden space-y-4 view-enter">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-[var(--foreground)]">طلباتي وتتبع الحالة</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">تابع مراحل غسيل وكوي ملابسك في مغسلة برايت شفت — حي لبن.</p>
+        </div>
+        <button onclick="switchTab('order')" class="text-xs font-bold text-[#0d9488] hover:underline shrink-0">+ طلب جديد</button>
+      </div>
+      <div id="orders-list" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW: PACKAGES & ACCOUNT -->
+    <section id="view-packages" class="hidden space-y-5 view-enter">
+      <div class="space-y-1">
+        <h2 class="text-lg font-extrabold text-[var(--foreground)]">الباقات الشهرية ومعلومات المغسلة</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">وفر أكثر مع باقات برايت شفت المصممة لأهالي حي لبن.</p>
+      </div>
+
+      <!-- Packages -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="packages-grid"></div>
+
+      <!-- Branch Details -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
+          <svg class="w-5 h-5 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          فرع مغسلة برايت شفت — حي لبن
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">الموقع</div>
+            <div class="font-semibold mt-0.5">الرياض — حي لبن، طريق طيبة الرئيسي</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">أوقات العمل</div>
+            <div class="font-semibold mt-0.5">يومياً 7:00 ص – 12:00 م (الجمعة: 1:30 م – 12:30 ص)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">نطاق التغطية</div>
+            <div class="font-semibold mt-0.5">جميع مربعات حي لبن الغربي والشرقي وظهرة لبن</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">التواصل وواتساب (قابل للتعديل)</div>
+            <div class="font-semibold mt-0.5 tabular-nums">05X XXX XXXX</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Play readiness card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5">
+        <div class="flex items-center gap-2 text-sm font-bold text-[var(--foreground)]">
+          <svg class="w-5 h-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          النشر على متجر Google Play
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          هذه النسخة التفاعلية تمثل التصميم والمنطق الكامل لتطبيق <strong>برايت شفت</strong>، كما تم تجهيز ملفات التطبيق كـ <strong>تطبيق ويب قابل للتثبيت (PWA)</strong>. لرفعه على متجر جوجل بلاي ليحمله العملاء، ستحتاج إلى ربطه بقاعدة بيانات حقيقية (مثل Firebase أو Supabase)، ثم تحويله إلى ملف <code>AAB</code> عبر أداة Bubblewrap أو Capacitor ورفعه من خلال حسابك في <strong>Google Play Console</strong>.
+        </p>
+        <div class="pt-1 flex flex-wrap gap-2">
+          <button onclick="switchTab('owner')" class="text-xs px-3 py-2 rounded-lg brand-soft font-bold btn-press">تجربة لوحة مالك المغسلة</button>
+          <button onclick="resetDemoData()" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-red-500 font-semibold btn-press">إعادة ضبط البيانات التجريبية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: OWNER PANEL -->
+    <section id="view-owner" class="hidden space-y-4 view-enter">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-[var(--foreground)]">لوحة إدارة مغسلة برايت شفت</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">معاينة خاصة بالمالك: متابعة الطلبات الجديدة وتحديث حالتها مباشرة.</p>
+        </div>
+        <button onclick="switchTab('home')" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold hover:border-[#0d9488]">العودة لواجهة العميل</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3" id="owner-stats"></div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-[var(--foreground)]">إدارة الطلبات الواردة</h3>
+        <div id="owner-orders-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl max-w-[90vw] text-center toast-enter"></div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-4xl mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-xs text-[var(--muted-foreground)] btn-press">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button onclick="switchTab('order')" data-tab="order" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-xs text-[var(--muted-foreground)] btn-press">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+        <span>طلب جديد</span>
+      </button>
+      <button onclick="switchTab('cart')" data-tab="cart" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 text-xs text-[var(--muted-foreground)] btn-press">
+        <div class="relative">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span id="nav-cart-badge" class="hidden absolute -top-1.5 -left-2 min-w-[16px] h-4 px-1 rounded-full bg-[#0d9488] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+        </div>
+        <span>السلة</span>
+      </button>
+      <button onclick="switchTab('orders')" data-tab="orders" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-xs text-[var(--muted-foreground)] btn-press">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>طلباتي</span>
+      </button>
+      <button onclick="switchTab('packages')" data-tab="packages" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-xs text-[var(--muted-foreground)] btn-press">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span>الباقات</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'bright_shift_laban_v1';
+
+    const SERVICE_TYPES = [
+      { id: 'wash_iron', name: 'غسيل وكوي', mult: 1.0, desc: 'الخدمة القياسية' },
+      { id: 'iron_only', name: 'كوي فقط', mult: 0.65, desc: 'كوي بخار احترافي' },
+      { id: 'dry_clean', name: 'دراي كلين', mult: 1.45, desc: 'غسيل جاف للعناية' }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', name: 'الكل', icon: '🧺' },
+      { id: 'men', name: 'رجالي', icon: '👔' },
+      { id: 'women', name: 'نسائي', icon: '👗' },
+      { id: 'kids', name: 'أطفال', icon: '🧒' },
+      { id: 'home', name: 'مفارش ومنزل', icon: '🛏️' }
+    ];
+
+    const LAUNDRY_ITEMS = [
+      // Men
+      { id: 'thobe', name: 'ثوب رجالي', cat: 'men', price: 6, unit: 'قطعة', icon: '🤍', note: 'غسيل مع عناية بالياقة' },
+      { id: 'shemagh', name: 'شماغ / غترة', cat: 'men', price: 5, unit: 'قطعة', icon: '🧣', note: 'كوي دقيق مع نشا اختياري' },
+      { id: 'bisht', name: 'بشت / مشلح', cat: 'men', price: 35, unit: 'قطعة', icon: '🧥', note: 'عناية فائقة بالزري' },
+      { id: 'shirt', name: 'قميص / تيشيرت', cat: 'men', price: 5, unit: 'قطعة', icon: '👕', note: 'عادي أو رسمي' },
+      { id: 'pants', name: 'بنطلون / شروال', cat: 'men', price: 5, unit: 'قطعة', icon: '👖', note: 'جينز أو قماش' },
+      { id: 'suit', name: 'بدلة كاملة (قطعتين)', cat: 'men', price: 22, unit: 'بدلة', icon: '🤵', note: 'تغليف بعلاقة خاصة' },
+      { id: 'jacket', name: 'جاكيت / فروة', cat: 'men', price: 15, unit: 'قطعة', icon: '🧥', note: 'تنظيف لطيف' },
+      { id: 'tagiyah', name: 'طاقية', cat: 'men', price: 2, unit: 'قطعة', icon: '⚪', note: 'غسيل وتبيض' },
+      { id: 'underwear_m', name: 'ملابس داخلية', cat: 'men', price: 2, unit: 'قطعة', icon: '🧺', note: 'تعقيم وغسيل دافئ' },
+      { id: 'socks', name: 'زوج جوارب', cat: 'men', price: 1.5, unit: 'زوج', icon: '🧦', note: 'مفروزة ومطوية' },
+      { id: 'sport_kit', name: 'طقم رياضي', cat: 'men', price: 7, unit: 'طقم', icon: '🏃', note: 'إزالة روائح التعرق' },
+      // Women
+      { id: 'abaya', name: 'عباية', cat: 'women', price: 10, unit: 'قطعة', icon: '🖤', note: 'غسيل خاص بالأقمشة السوداء' },
+      { id: 'tarha', name: 'طرحة / شيلة', cat: 'women', price: 4, unit: 'قطعة', icon: '🧣', note: 'كوي بخار خفيف' },
+      { id: 'dress_evening', name: 'فستان سهرة', cat: 'women', price: 32, unit: 'قطعة', icon: '👗', note: 'عناية بالتطريز والخرز' },
+      { id: 'dress_casual', name: 'فستان عادي', cat: 'women', price: 12, unit: 'قطعة', icon: '👚', note: 'تغليف معلق' },
+      { id: 'jalabiya', name: 'جلابية / دراعة', cat: 'women', price: 10, unit: 'قطعة', icon: '✨', note: 'حفاظ على الألوان' },
+      { id: 'blouse', name: 'بلوزة / تنورة', cat: 'women', price: 6, unit: 'قطعة', icon: '👚', note: 'عناية دقيقة' },
+      // Kids
+      { id: 'kid_thobe', name: 'ثوب طفل', cat: 'kids', price: 4, unit: 'قطعة', icon: '🤍', note: 'منظفات لطيفة للبشرة' },
+      { id: 'kid_set', name: 'طقم أطفال', cat: 'kids', price: 5, unit: 'طقم', icon: '🧒', note: 'إزالة البقع اليومية' },
+      { id: 'school_uniform', name: 'مريول / زي مدرسي', cat: 'kids', price: 6, unit: 'قطعة', icon: '🎒', note: 'جاهز للمدرسة' },
+      // Home
+      { id: 'duvet_single', name: 'لحاف / مفرش مفرد', cat: 'home', price: 20, unit: 'قطعة', icon: '🛏️', note: 'تعقيم وتجفيف حراري' },
+      { id: 'duvet_king', name: 'لحاف مزدوج / كنج', cat: 'home', price: 32, unit: 'قطعة', icon: '🛌', note: 'تغليف كيس سحاب' },
+      { id: 'blanket', name: 'بطانية', cat: 'home', price: 22, unit: 'قطعة', icon: '🧶', note: 'نعومة ومعطر دائم' },
+      { id: 'bedsheet', name: 'شرشف سرير', cat: 'home', price: 8, unit: 'قطعة', icon: '🧻', note: 'مكوي ومطوي' },
+      { id: 'pillowcase', name: 'كيس مخدة', cat: 'home', price: 3, unit: 'قطعة', icon: '🛋️', note: 'غسيل صحي' },
+      { id: 'towel', name: 'منشفة / روب استحمام', cat: 'home', price: 6, unit: 'قطعة', icon: '🛁', note: 'تعقيم بالبخار' },
+      { id: 'curtain', name: 'ستارة (لكل متر)', cat: 'home', price: 12, unit: 'متر', icon: '🪟', note: 'فك وإعادة اختياري' },
+      { id: 'rug_small', name: 'سجادة / دعاسة صغيرة', cat: 'home', price: 18, unit: 'قطعة', icon: '🟫', note: 'تنظيف عميق' }
+    ];
+
+    const EXTRAS = [
+      { id: 'perfume', name: 'تعطير فاخر بلمسة برايت شفت', price: 3 },
+      { id: 'starch', name: 'نشا للثياب والغتر', price: 2 },
+      { id: 'separate', name: 'فصل الملابس البيضاء عن الملونة', price: 0 },
+      { id: 'hanger', name: 'تغليف على علاقات مع غلاف بلاستيك', price: 2 },
+      { id: 'folded', name: 'طوي مرتب داخل كيس مغلق', price: 0 },
+      { id: 'stains', name: 'معالجة إضافية للبقع الصعبة', price: 5 }
+    ];
+
+    const PAYMENT_METHODS = [
+      { id: 'cash', name: 'عند الاستلام', icon: '💵' },
+      { id: 'mada', name: 'بطاقة مدى', icon: '💳' },
+      { id: 'apple', name: 'Apple Pay', icon: '' },
+      { id: 'stc', name: 'STC Pay', icon: '📱' }
+    ];
+
+    const PACKAGES = [
+      {
+        id: 'bachelor',
+        name: 'باقة العزاب الشهرية',
+        price: 119,
+        pieces: '30 قطعة / شهر',
+        badge: 'الأكثر توفيراً',
+        features: ['غسيل وكوي لـ 30 قطعة متنوعة', 'استلام وتوصيل مرتين مجاناً في حي لبن', 'تعطير وتغليف بعلاقات']
+      },
+      {
+        id: 'family',
+        name: 'باقة العائلة الشاملة',
+        price: 249,
+        pieces: '75 قطعة / شهر',
+        badge: 'الأفضل للعائلات',
+        features: ['غسيل وكوي لـ 75 قطعة (تشمل الأطفال)', '4 زيارات استلام وتوصيل مجانية', 'خصم 15% على المفارش والبطانيات']
+      },
+      {
+        id: 'royal_thobe',
+        name: 'باقة الثياب الملكية',
+        price: 89,
+        pieces: '20 ثوب / شماغ',
+        badge: 'عناية خاصة',
+        features: ['20 ثوب أو شماغ غسيل وكوي احترافي', 'نشا وتغليف فاخر مجاناً', 'أولوية في التنفيذ خلال 18 ساعة']
+      }
+    ];
+
+    const ORDER_STATUSES = [
+      { step: 0, label: 'تم استلام الطلب', desc: 'وصل طلبك لمغسلة برايت شفت حي لبن' },
+      { step: 1, label: 'في الطريق للاستلام', desc: 'المندوب يتجه لعنوانك الآن' },
+      { step: 2, label: 'قيد الغسيل والكوي', desc: 'ملابسك تمر بمرحلة العناية والتعطير' },
+      { step: 3, label: 'جاهز للتوصيل', desc: 'مغلف وبانتظار تسليمه لك' },
+      { step: 4, label: 'تم التسليم بنجاح', desc: 'شكراً لاختيارك برايت شفت!' }
+    ];
+
+    const PROMO_CODES = {
+      'BRIGHT20': 0.20,
+      'LABAN15': 0.15
+    };
+
+    const defaultState = {
+      activeTab: 'home',
+      serviceType: 'wash_iron',
+      express: false,
+      activeCategory: 'all',
+      cart: {}, // itemId -> qty
+      extras: ['separate', 'folded'],
+      promoCode: null,
+      paymentMethod: 'cash',
+      subscribedPackage: null,
+      orders: [
+        {
+          id: 'BS-4810',
+          createdAt: 'قبل ساعتين',
+          customerName: 'خالد الحربي',
+          phone: '0551234567',
+          zone: 'طريق طيبة الرئيسي',
+          address: 'عمارة 8، شقة 5',
+          pickupDay: 'اليوم',
+          pickupSlot: 'مساءً (4:00 - 8:00)',
+          serviceType: 'wash_iron',
+          express: false,
+          paymentMethod: 'mada',
+          notes: 'يرجى وضع الثياب على علاقات',
+          statusStep: 2,
+          items: [
+            { id: 'thobe', name: 'ثوب رجالي', qty: 4, unitPrice: 6 },
+            { id: 'shemagh', name: 'شماغ / غترة', qty: 2, unitPrice: 5 },
+            { id: 'pants', name: 'بنطلون / شروال', qty: 2, unitPrice: 5 }
+          ],
+          totalPieces: 8,
+          subtotal: 44,
+          discount: 0,
+          delivery: 10,
+          total: 54
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return { ...defaultState, ...parsed };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getServiceObj(id = state.serviceType) {
+      return SERVICE_TYPES.find(s => s.id === id) || SERVICE_TYPES[0];
+    }
+
+    function getItemEffectiveUnitPrice(item, serviceId = state.serviceType) {
+      const mult = getServiceObj(serviceId).mult;
+      return Math.round(item.price * mult * 2) / 2; // round to nearest 0.5 SAR
+    }
+
+    function computeTotals() {
+      let totalPieces = 0;
+      let baseSubtotal = 0;
+      const lines = [];
+      for (const [id, qty] of Object.entries(state.cart)) {
+        if (qty <= 0) continue;
+        const item = LAUNDRY_ITEMS.find(i => i.id === id);
+        if (!item) continue;
+        const unitPrice = getItemEffectiveUnitPrice(item);
+        const lineTotal = unitPrice * qty;
+        totalPieces += qty;
+        baseSubtotal += lineTotal;
+        lines.push({ ...item, qty, unitPrice, lineTotal });
+      }
+      const expressFee = state.express ? Math.round(baseSubtotal * 0.5 * 2) / 2 : 0;
+      let extrasFee = 0;
+      for (const exId of state.extras) {
+        const ex = EXTRAS.find(e => e.id === exId);
+        if (ex) extrasFee += ex.price;
+      }
+      const beforeDiscount = baseSubtotal + expressFee + extrasFee;
+      const discountRate = state.promoCode && PROMO_CODES[state.promoCode] ? PROMO_CODES[state.promoCode] : 0;
+      const discount = Math.round(beforeDiscount * discountRate * 100) / 100;
+      const afterDiscount = Math.max(0, beforeDiscount - discount);
+      const delivery = totalPieces === 0 ? 0 : (afterDiscount >= 49 ? 0 : 10);
+      const total = Math.round((afterDiscount + delivery) * 100) / 100;
+      const vatIncluded = Math.round((total - total / 1.15) * 100) / 100;
+      return { totalPieces, lines, baseSubtotal, expressFee, extrasFee, discount, delivery, vatIncluded, total };
+    }
+
+    function formatSAR(val) {
+      return (Number.isInteger(val) ? val : val.toFixed(2)) + ' ر.س';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2600);
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      const views = ['home', 'order', 'cart', 'orders', 'packages', 'owner'];
+      views.forEach(v => {
+        const sec = document.getElementById('view-' + v);
+        if (sec) sec.classList.toggle('hidden', v !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('tab-active', isActive);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !isActive);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function selectCategoryFromHome(catId) {
+      state.activeCategory = catId;
+      switchTab('order');
+    }
+
+    function copyPromo() {
+      state.promoCode = 'BRIGHT20';
+      saveState();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('BRIGHT20').catch(() => {});
+      }
+      showToast('تم نسخ وتطبيق كود الخصم BRIGHT20 (خصم 20%)');
+      updateBadgesAndSummary();
+    }
+
+    function setServiceType(id) {
+      state.serviceType = id;
+      saveState();
+      renderOrderView();
+      renderCartView();
+      updateBadgesAndSummary();
+    }
+
+    function toggleExpress() {
+      state.express = document.getElementById('express-toggle').checked;
+      saveState();
+      updateBadgesAndSummary();
+      renderCartView();
+    }
+
+    function setCategory(catId) {
+      state.activeCategory = catId;
+      saveState();
+      renderOrderView();
+    }
+
+    function updateQty(itemId, delta) {
+      const next = Math.max(0, (state.cart[itemId] || 0) + delta);
+      if (next === 0) delete state.cart[itemId];
+      else state.cart[itemId] = next;
+      saveState();
+      renderOrderView();
+      renderCartView();
+      updateBadgesAndSummary();
+    }
+
+    function clearCart() {
+      state.cart = {};
+      saveState();
+      renderOrderView();
+      renderCartView();
+      updateBadgesAndSummary();
+      showToast('تم إفراغ الملابس المحددة');
+    }
+
+    function toggleExtra(extraId) {
+      const idx = state.extras.indexOf(extraId);
+      if (idx >= 0) state.extras.splice(idx, 1);
+      else state.extras.push(extraId);
+      saveState();
+      renderExtras();
+      updateBadgesAndSummary();
+      renderCartView();
+    }
+
+    function selectPayment(payId) {
+      state.paymentMethod = payId;
+      saveState();
+      renderPaymentOptions();
+    }
+
+    function applyPromo() {
+      const input = document.getElementById('promo-input');
+      const code = (input.value || '').trim().toUpperCase();
+      const msg = document.getElementById('promo-msg');
+      msg.classList.remove('hidden');
+      if (!code) {
+        state.promoCode = null;
+        msg.textContent = 'أدخل كود الخصم مثل BRIGHT20';
+        msg.className = 'text-xs text-[var(--muted-foreground)]';
+      } else if (PROMO_CODES[code]) {
+        state.promoCode = code;
+        msg.textContent = `تم تطبيق خصم ${Math.round(PROMO_CODES[code] * 100)}% بنجاح!`;
+        msg.className = 'text-xs text-emerald-600 font-bold';
+        showToast('تم تفعيل الخصم ' + code);
+      } else {
+        state.promoCode = null;
+        msg.textContent = 'الكود غير صحيح. جرّب BRIGHT20 أو LABAN15';
+        msg.className = 'text-xs text-red-500 font-semibold';
+      }
+      saveState();
+      renderCartView();
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const totals = computeTotals();
+      if (totals.totalPieces === 0) {
+        showToast('يرجى إضافة قطعة ملابس واحدة على الأقل');
+        switchTab('order');
+        return;
+      }
+      const orderNum = 'BS-' + (4820 + Math.floor(Math.random() * 500));
+      const newOrder = {
+        id: orderNum,
+        createdAt: 'الآن',
+        customerName: document.getElementById('cust-name').value.trim(),
+        phone: document.getElementById('cust-phone').value.trim(),
+        zone: document.getElementById('cust-zone').value,
+        address: document.getElementById('cust-address').value.trim(),
+        pickupDay: document.getElementById('pickup-day').value,
+        pickupSlot: document.getElementById('pickup-slot').value,
+        serviceType: state.serviceType,
+        express: state.express,
+        paymentMethod: state.paymentMethod,
+        notes: document.getElementById('cust-notes').value.trim(),
+        statusStep: 0,
+        items: totals.lines.map(l => ({ id: l.id, name: l.name, qty: l.qty, unitPrice: l.unitPrice })),
+        totalPieces: totals.totalPieces,
+        subtotal: totals.baseSubtotal + totals.expressFee + totals.extrasFee,
+        discount: totals.discount,
+        delivery: totals.delivery,
+        total: totals.total
+      };
+      state.orders.unshift(newOrder);
+      state.cart = {};
+      state.promoCode = null;
+      document.getElementById('header-zone').textContent = 'لبن — ' + newOrder.zone;
+      saveState();
+      showToast(`تم تأكيد طلبك ${orderNum} بنجاح!`);
+      switchTab('orders');
+    }
+
+    function advanceOrderStatus(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      if (order.statusStep < ORDER_STATUSES.length - 1) {
+        order.statusStep += 1;
+        saveState();
+        showToast(`تحديث ${order.id}: ${ORDER_STATUSES[order.statusStep].label}`);
+        renderOrdersView();
+        renderOwnerView();
+        renderHomeActiveOrder();
+      }
+    }
+
+    function reorder(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      state.cart = {};
+      state.serviceType = order.serviceType || 'wash_iron';
+      state.express = !!order.express;
+      order.items.forEach(it => {
+        state.cart[it.id] = it.qty;
+      });
+      saveState();
+      showToast('تمت إعادة تحميل الملابس في السلة');
+      switchTab('cart');
+    }
+
+    function subscribePackage(pkgId) {
+      const pkg = PACKAGES.find(p => p.id === pkgId);
+      if (!pkg) return;
+      state.subscribedPackage = pkgId;
+      saveState();
+      showToast(`تم تسجيل طلب اشتراكك التجريبي في ${pkg.name}`);
+      renderPackagesView();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      showToast('تمت إعادة ضبط البيانات التجريبية');
+      switchTab('home');
+    }
+
+    /* -------- RENDER FUNCTIONS -------- */
+
+    function updateBadgesAndSummary() {
+      const t = computeTotals();
+      document.getElementById('header-cart-count').textContent = t.totalPieces;
+      const badge = document.getElementById('nav-cart-badge');
+      badge.textContent = t.totalPieces;
+      badge.classList.toggle('hidden', t.totalPieces === 0);
+
+      const pieceEl = document.getElementById('order-piece-count');
+      if (pieceEl) pieceEl.textContent = t.totalPieces;
+      const clearLink = document.getElementById('clear-cart-link');
+      if (clearLink) clearLink.classList.toggle('hidden', t.totalPieces === 0);
+
+      const floatBar = document.getElementById('order-floating-bar');
+      if (floatBar) {
+        floatBar.classList.toggle('hidden', t.totalPieces === 0);
+        document.getElementById('float-count').textContent = t.totalPieces;
+        document.getElementById('float-service').textContent = getServiceObj().name + (state.express ? ' (مستعجل)' : '');
+        document.getElementById('float-total').textContent = formatSAR(t.total);
+      }
+    }
+
+    function renderHomeCategories() {
+      const cats = [
+        { id: 'men', title: 'ملابس رجالية', sub: 'ثياب، شماغ، بشت، بدل', icon: '👔', from: 'من 1.5 ر.س' },
+        { id: 'women', title: 'ملابس نسائية', sub: 'عبايات، طرح، فساتين', icon: '👗', from: 'من 4 ر.س' },
+        { id: 'kids', title: 'ملابس أطفال', sub: 'غسيل لطيف ومريول', icon: '🧒', from: 'من 4 ر.س' },
+        { id: 'home', title: 'مفارش وستائر', sub: 'لحاف، بطانيات، سجاد', icon: '🛏️', from: 'من 3 ر.س' }
+      ];
+      document.getElementById('home-categories').innerHTML = cats.map(c => `
+        <button onclick="selectCategoryFromHome('${c.id}')" class="bg-[var(--card)] border border-[var(--border)] hover:border-[#0d9488] rounded-2xl p-3.5 text-right transition group btn-press flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-2xl">${c.icon}</span>
+            <span class="text-xs font-semibold text-[#0d9488]">${c.from}</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-[var(--foreground)] group-hover:text-[#0d9488] transition">${c.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${c.sub}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderHomeActiveOrder() {
+      const container = document.getElementById('home-active-order');
+      const active = state.orders.find(o => o.statusStep < 4);
+      if (!active) {
+        container.classList.add('hidden');
+        return;
+      }
+      const st = ORDER_STATUSES[active.statusStep];
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="bg-[var(--card)] border border-[#0d9488]/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold brand-soft px-2 py-0.5 rounded-full">طلب نشط</span>
+              <span class="text-xs font-mono font-bold text-[var(--muted-foreground)]">${active.id}</span>
+            </div>
+            <div class="text-sm font-bold text-[var(--foreground)]">${st.label}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${active.totalPieces} قطعة • ${formatSAR(active.total)} • ${active.zone}</div>
+          </div>
+          <button onclick="switchTab('orders')" class="text-xs font-bold px-4 py-2 rounded-xl bg-[#0d9488] text-white btn-press">تتبع الطلب</button>
+        </div>
+      `;
+    }
+
+    function renderServiceTypes() {
+      document.getElementById('service-type-buttons').innerHTML = SERVICE_TYPES.map(s => {
+        const active = s.id === state.serviceType;
+        return `
+          <button type="button" onclick="setServiceType('${s.id}')" class="p-2.5 rounded-xl border text-center transition btn-press ${active ? 'border-[#0d9488] brand-soft font-bold' : 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[#0d9488]/50'}">
+            <div class="text-xs sm:text-sm font-bold">${s.name}</div>
+            <div class="text-[11px] opacity-80 mt-0.5">${s.desc}</div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('express-toggle').checked = !!state.express;
+    }
+
+    function renderCategoryPills() {
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map(c => {
+        const active = c.id === state.activeCategory;
+        return `
+          <button onclick="setCategory('${c.id}')" class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-bold border transition btn-press flex items-center gap-1.5 ${active ? 'bg-[#0d9488] text-white border-[#0d9488]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-[#0d9488]'}">
+            <span>${c.icon}</span>
+            <span>${c.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderItems() {
+      const q = (document.getElementById('item-search').value || '').trim().toLowerCase();
+      const filtered = LAUNDRY_ITEMS.filter(it => {
+        const matchCat = state.activeCategory === 'all' || it.cat === state.activeCategory;
+        const matchQ = !q || it.name.toLowerCase().includes(q) || it.note.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById('items-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-sm text-[var(--muted-foreground)]">لا توجد أصناف مطابقة لبحثك.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(it => {
+        const qty = state.cart[it.id] || 0;
+        const unitPrice = getItemEffectiveUnitPrice(it);
+        return `
+          <div class="bg-[var(--card)] border ${qty > 0 ? 'border-[#0d9488]' : 'border-[var(--border)]'} rounded-2xl p-3.5 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xl shrink-0">${it.icon}</div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-[var(--foreground)] truncate">${it.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${it.note}</div>
+                <div class="text-xs font-extrabold text-[#0d9488] mt-0.5 tabular-nums">${formatSAR(unitPrice)} / ${it.unit}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${qty > 0 ? `
+                <button onclick="updateQty('${it.id}', -1)" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] font-extrabold text-base flex items-center justify-center hover:border-red-400 hover:text-red-500 btn-press" aria-label="إنقاص">−</button>
+                <span class="w-6 text-center font-extrabold text-sm tabular-nums text-[var(--foreground)]">${qty}</span>
+              ` : ''}
+              <button onclick="updateQty('${it.id}', 1)" class="w-8 h-8 rounded-lg bg-[#0d9488] text-white font-extrabold text-base flex items-center justify-center hover:opacity-90 btn-press" aria-label="إضافة">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderExtras() {
+      document.getElementById('preferences-list').innerHTML = EXTRAS.map(ex => {
+        const checked = state.extras.includes(ex.id);
+        return `
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${checked ? 'border-[#0d9488] brand-soft' : 'border-[var(--border)] bg-[var(--background)]'} cursor-pointer transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleExtra('${ex.id}')" class="w-4 h-4 accent-[#0d9488] shrink-0" />
+              <span class="font-semibold text-[var(--foreground)] truncate">${ex.name}</span>
+            </div>
+            <span class="text-xs font-bold shrink-0 tabular-nums ${ex.price > 0 ? 'text-[#0d9488]' : 'text-emerald-600'}">${ex.price > 0 ? '+' + ex.price + ' ر.س' : 'مجاني'}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderOrderView() {
+      renderServiceTypes();
+      renderCategoryPills();
+      renderItems();
+      renderExtras();
+      updateBadgesAndSummary();
+    }
+
+    function renderPaymentOptions() {
+      document.getElementById('payment-options').innerHTML = PAYMENT_METHODS.map(p => {
+        const active = state.paymentMethod === p.id;
+        return `
+          <button type="button" onclick="selectPayment('${p.id}')" class="p-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition btn-press ${active ? 'border-[#0d9488] brand-soft' : 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]'}">
+            <span class="text-base">${p.icon}</span>
+            <span>${p.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCartView() {
+      const t = computeTotals();
+      const empty = document.getElementById('cart-empty');
+      const content = document.getElementById('cart-content');
+      if (t.totalPieces === 0) {
+        empty.classList.remove('hidden');
+        content.classList.add('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      content.classList.remove('hidden');
+
+      document.getElementById('cart-total-pieces').textContent = t.totalPieces;
+      document.getElementById('cart-service-label').textContent = getServiceObj().name + (state.express ? ' • مستعجل' : '');
+      document.getElementById('cart-items-list').innerHTML = t.lines.map(l => `
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-lg shrink-0">${l.icon}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-[var(--foreground)] truncate">${l.name}</div>
+              <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${formatSAR(l.unitPrice)} × ${l.qty}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="updateQty('${l.id}', -1)" class="w-7 h-7 rounded-lg border border-[var(--border)] text-sm font-bold btn-press">−</button>
+              <span class="w-5 text-center text-xs font-bold tabular-nums">${l.qty}</span>
+              <button type="button" onclick="updateQty('${l.id}', 1)" class="w-7 h-7 rounded-lg bg-[#0d9488] text-white text-sm font-bold btn-press">+</button>
+            </div>
+            <span class="text-sm font-bold text-[#0d9488] w-16 text-left tabular-nums">${formatSAR(l.lineTotal)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('promo-input').value = state.promoCode || '';
+      document.getElementById('sum-count').textContent = t.totalPieces;
+      document.getElementById('sum-subtotal').textContent = formatSAR(t.baseSubtotal);
+
+      const exRow = document.getElementById('sum-express-row');
+      exRow.classList.toggle('hidden', t.expressFee <= 0);
+      document.getElementById('sum-express').textContent = formatSAR(t.expressFee);
+
+      const extrasRow = document.getElementById('sum-extras-row');
+      extrasRow.classList.toggle('hidden', t.extrasFee <= 0);
+      document.getElementById('sum-extras').textContent = formatSAR(t.extrasFee);
+
+      const discRow = document.getElementById('sum-discount-row');
+      discRow.classList.toggle('hidden', t.discount <= 0);
+      document.getElementById('sum-promo-code').textContent = state.promoCode || '';
+      document.getElementById('sum-discount').textContent = '-' + formatSAR(t.discount);
+
+      document.getElementById('sum-delivery').textContent = t.delivery === 0 ? 'مجاني' : formatSAR(t.delivery);
+      document.getElementById('sum-vat').textContent = formatSAR(t.vatIncluded);
+      document.getElementById('sum-total').textContent = formatSAR(t.total);
+
+      renderPaymentOptions();
+    }
+
+    function renderOrdersView() {
+      const list = document.getElementById('orders-list');
+      if (state.orders.length === 0) {
+        list.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]">لا توجد طلبات حتى الآن.</div>`;
+        return;
+      }
+      list.innerHTML = state.orders.map(o => {
+        const payObj = PAYMENT_METHODS.find(p => p.id === o.paymentMethod) || PAYMENT_METHODS[0];
+        const progressPct = (o.statusStep / (ORDER_STATUSES.length - 1)) * 100;
+        const currStatus = ORDER_STATUSES[o.statusStep];
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-extrabold text-sm text-[var(--foreground)]">${o.id}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full font-bold ${o.statusStep === 4 ? 'bg-emerald-500/15 text-emerald-600' : 'brand-soft'}">${currStatus.label}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-1">${o.createdAt} • ${o.pickupDay} (${o.pickupSlot})</div>
+              </div>
+              <div class="text-left">
+                <div class="text-base font-extrabold text-[#0d9488] tabular-nums">${formatSAR(o.total)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${o.totalPieces} قطعة • ${payObj.name}</div>
+              </div>
+            </div>
+
+            <!-- Stepper -->
+            <div class="relative pt-1">
+              <div class="stepper-line bg-[var(--border)] rounded-full overflow-hidden">
+                <div class="h-full bg-[#0d9488] transition-all duration-300" style="width:${progressPct}%"></div>
+              </div>
+              <div class="relative z-10 grid grid-cols-5 gap-1">
+                ${ORDER_STATUSES.map(st => {
+                  const done = st.step <= o.statusStep;
+                  return `
+                    <div class="flex flex-col items-center text-center gap-1">
+                      <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition ${done ? 'bg-[#0d9488] border-[#0d9488] text-white' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">${st.step + 1}</div>
+                      <span class="text-[11px] leading-tight ${done ? 'text-[var(--foreground)] font-bold' : 'text-[var(--muted-foreground)]'}">${st.label.replace(' بنجاح', '')}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 text-xs space-y-1.5">
+              <div class="font-bold text-[var(--foreground)]">تفاصيل الملابس:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${o.items.map(it => `<span class="px-2 py-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold">${it.name} × ${it.qty}</span>`).join('')}
+              </div>
+              <div class="text-[var(--muted-foreground)] pt-1">العنوان: الرياض، حي لبن — ${o.zone} (${o.address})</div>
+              ${o.notes ? `<div class="text-[var(--muted-foreground)]">ملاحظات: ${o.notes}</div>` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="reorder('${o.id}')" class="text-xs px-3.5 py-2 rounded-xl border border-[var(--border)] font-bold hover:border-[#0d9488] btn-press">إعادة الطلب</button>
+              ${o.statusStep < 4 ? `<button onclick="advanceOrderStatus('${o.id}')" class="text-xs px-3.5 py-2 rounded-xl brand-soft font-bold btn-press">تحديث الحالة (معاينة)</button>` : `<span class="text-xs font-bold text-emerald-600">مكتمل ✓</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPackagesView() {
+      document.getElementById('packages-grid').innerHTML = PACKAGES.map(pkg => {
+        const sub = state.subscribedPackage === pkg.id;
+        return `
+          <div class="bg-[var(--card)] border ${sub ? 'border-[#0d9488] ring-1 ring-[#0d9488]' : 'border-[var(--border)]'} rounded-2xl p-4 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold brand-soft px-2 py-0.5 rounded-full">${pkg.badge}</span>
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">${pkg.pieces}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-[var(--foreground)]">${pkg.name}</h3>
+              <div class="text-2xl font-extrabold text-[#0d9488] tabular-nums">${pkg.price} <span class="text-xs font-semibold text-[var(--muted-foreground)]">ر.س / شهرياً</span></div>
+              <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] pt-1">
+                ${pkg.features.map(f => `<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+            <button onclick="subscribePackage('${pkg.id}')" class="w-full py-2.5 rounded-xl text-sm font-bold btn-press ${sub ? 'bg-emerald-600 text-white' : 'brand-gradient text-white'}">
+              ${sub ? 'تم اختيار الباقة ✓' : 'اشترك الآن'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOwnerView() {
+      const totalOrders = state.orders.length;
+      const totalPieces = state.orders.reduce((s, o) => s + o.totalPieces, 0);
+      const totalRevenue = state.orders.reduce((s, o) => s + o.total, 0);
+
+      document.getElementById('owner-stats').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-lg font-extrabold text-[#0d9488] tabular-nums">${totalOrders}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">إجمالي الطلبات</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-lg font-extrabold text-[#0d9488] tabular-nums">${totalPieces}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">إجمالي القطع</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 text-center">
+          <div class="text-lg font-extrabold text-[#0d9488] tabular-nums">${formatSAR(totalRevenue)}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">المبيعات</div>
+        </div>
+      `;
+
+      document.getElementById('owner-orders-list').innerHTML = state.orders.map(o => {
+        const st = ORDER_STATUSES[o.statusStep];
+        return `
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-sm text-[var(--foreground)]">${o.id}</span>
+                <span class="text-xs font-bold text-[#0d9488]">${o.customerName}</span>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${o.phone}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${o.zone} (${o.address}) • ${o.totalPieces} قطعة • ${formatSAR(o.total)}</div>
+              <div class="text-xs font-semibold">الحالة الحالية: <span class="text-[#0d9488]">${st.label}</span></div>
+            </div>
+            <div class="shrink-0">
+              ${o.statusStep < 4 ? `<button onclick="advanceOrderStatus('${o.id}')" class="px-3.5 py-2 rounded-xl bg-[#0d9488] text-white text-xs font-bold btn-press">المرحلة التالية ←</button>` : `<span class="text-xs font-bold text-emerald-600 px-3 py-1.5 rounded-lg bg-emerald-500/10">تم التسليم ✓</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderHomeCategories();
+      renderHomeActiveOrder();
+      renderOrderView();
+      renderCartView();
+      renderOrdersView();
+      renderPackagesView();
+      renderOwnerView();
+      updateBadgesAndSummary();
+    }
+
+    // Initialize
+    switchTab(state.activeTab || 'home');
+
+    // PWA Install Prompt Handling
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('install-app-btn');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+    if (!isStandalone && isIOS && installBtn) {
+      installBtn.classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone && installBtn) {
+        installBtn.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (installBtn) installBtn.classList.add('hidden');
+      showToast('تم تثبيت تطبيق برايت شفت بنجاح!');
+    });
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('جارٍ تثبيت تطبيق برايت شفت على جهازك...');
+        }
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+      } else if (isIOS) {
+        showToast('للتثبيت على آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»');
+      } else {
+        showToast('من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «الإضافة للشاشة الرئيسية»');
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
