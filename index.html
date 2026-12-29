@@ -461,10 +461,13 @@
             </div>
           </div>
 
-          <button type="submit" class="w-full brand-gradient text-white font-extrabold text-base py-3.5 rounded-xl shadow-md hover:opacity-95 transition btn-press">
-            تأكيد الطلب الآن
+          <button type="submit" class="w-full bg-[#16a34a] hover:bg-[#15803d] text-white font-extrabold text-base py-3.5 rounded-xl shadow-md transition btn-press flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.78 14.21c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.04-2.48c.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.68.52.24.59.84 2.04.91 2.19.08.15.13.32.03.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.12.08.7-.16 1.38Z"/>
+            </svg>
+            <span>تأكيد الطلب وإرساله عبر واتساب</span>
           </button>
-          <p class="text-xs text-center text-[var(--muted-foreground)]">تنبيه: هذه نسخة تجريبية تفاعلية محفوظة داخل متصفحك لإظهار تجربة التطبيق.</p>
+          <p class="text-xs text-center text-[var(--muted-foreground)]">سيُحفظ الطلب في جوالك ويفتح واتساب تلقائياً لإرسال التفاصيل إلى مغسلة برايت شفت (<span class="font-bold tabular-nums">0572965047</span>).</p>
         </form>
       </div>
     </section>
@@ -513,8 +516,11 @@
             <div class="font-semibold mt-0.5">جميع مربعات حي لبن الغربي والشرقي وظهرة لبن</div>
           </div>
           <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">التواصل وواتساب (قابل للتعديل)</div>
-            <div class="font-semibold mt-0.5 tabular-nums">05X XXX XXXX</div>
+            <div class="text-xs text-[var(--muted-foreground)]">التواصل وواتساب المغسلة</div>
+            <div class="flex flex-wrap items-center gap-2 mt-1">
+              <a href="tel:0572965047" class="font-bold text-[var(--foreground)] tabular-nums hover:underline" dir="ltr">0572965047</a>
+              <a href="https://wa.me/966572965047?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%85%D8%BA%D8%B3%D9%84%D8%A9%20%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA%20%D8%B4%D9%81%D8%AA" target="_blank" rel="noopener" class="text-xs px-2.5 py-1 rounded-lg bg-[#16a34a] text-white font-bold">مراسلة واتساب</a>
+            </div>
           </div>
         </div>
       </div>
@@ -591,6 +597,39 @@
 
   <script>
     const STORAGE_KEY = 'bright_shift_laban_v1';
+    const SHOP_PHONE_DISPLAY = '0572965047';
+    const SHOP_WHATSAPP = '966572965047';
+
+    function buildOrderWhatsAppUrl(order) {
+      const svc = getServiceObj(order.serviceType).name + (order.express ? ' (مستعجل 6 ساعات)' : '');
+      const payObj = PAYMENT_METHODS.find(p => p.id === order.paymentMethod) || PAYMENT_METHODS[0];
+      const itemsLines = order.items.map(it => `• ${it.name} × ${it.qty} (${formatSAR(it.unitPrice * it.qty)})`).join('\n');
+      const extrasLines = (order.extrasNames && order.extrasNames.length > 0)
+        ? `\nالتفضيلات: ${order.extrasNames.join('، ')}`
+        : '';
+      const discountLine = order.discount > 0 ? `\nالخصم: -${formatSAR(order.discount)}` : '';
+      const notesLine = order.notes ? `\nملاحظات: ${order.notes}` : '';
+
+      const msg = [
+        `🧺 *طلب جديد — مغسلة برايت شفت (حي لبن)*`,
+        `رقم الطلب: *${order.id}*`,
+        `الاسم: ${order.customerName}`,
+        `الجوال: ${order.phone}`,
+        `العنوان: الرياض، حي لبن — ${order.zone} (${order.address})`,
+        `وقت الاستلام: ${order.pickupDay} — ${order.pickupSlot}`,
+        `نوع الخدمة: ${svc}${extrasLines}`,
+        ``,
+        `*تفاصيل الملابس (${order.totalPieces} قطعة):*`,
+        itemsLines,
+        ``,
+        `المجموع الفرعي: ${formatSAR(order.subtotal)}${discountLine}`,
+        `التوصيل: ${order.delivery === 0 ? 'مجاني' : formatSAR(order.delivery)}`,
+        `*الإجمالي النهائي: ${formatSAR(order.total)}* (شامل الضريبة)`,
+        `طريقة الدفع: ${payObj.name}${notesLine}`
+      ].join('\n');
+
+      return `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
 
     const SERVICE_TYPES = [
       { id: 'wash_iron', name: 'غسيل وكوي', mult: 1.0, desc: 'الخدمة القياسية' },
@@ -928,6 +967,9 @@
         return;
       }
       const orderNum = 'BS-' + (4820 + Math.floor(Math.random() * 500));
+      const extrasNames = state.extras
+        .map(id => (EXTRAS.find(x => x.id === id) || {}).name)
+        .filter(Boolean);
       const newOrder = {
         id: orderNum,
         createdAt: 'الآن',
@@ -939,6 +981,7 @@
         pickupSlot: document.getElementById('pickup-slot').value,
         serviceType: state.serviceType,
         express: state.express,
+        extrasNames,
         paymentMethod: state.paymentMethod,
         notes: document.getElementById('cust-notes').value.trim(),
         statusStep: 0,
@@ -949,13 +992,15 @@
         delivery: totals.delivery,
         total: totals.total
       };
+      const waUrl = buildOrderWhatsAppUrl(newOrder);
       state.orders.unshift(newOrder);
       state.cart = {};
       state.promoCode = null;
       document.getElementById('header-zone').textContent = 'لبن — ' + newOrder.zone;
       saveState();
-      showToast(`تم تأكيد طلبك ${orderNum} بنجاح!`);
+      showToast(`تم تجهيز الطلب ${orderNum} — جارٍ فتح واتساب...`);
       switchTab('orders');
+      window.open(waUrl, '_blank', 'noopener');
     }
 
     function advanceOrderStatus(orderId) {
@@ -990,8 +1035,10 @@
       if (!pkg) return;
       state.subscribedPackage = pkgId;
       saveState();
-      showToast(`تم تسجيل طلب اشتراكك التجريبي في ${pkg.name}`);
+      const msg = `السلام عليكم، أرغب بالاشتراك في *${pkg.name}* (${pkg.pieces} — ${pkg.price} ر.س شهرياً) من تطبيق برايت شفت (حي لبن).`;
+      showToast(`جارٍ فتح واتساب للاشتراك في ${pkg.name}...`);
       renderPackagesView();
+      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     }
 
     function resetDemoData() {
@@ -1278,7 +1325,12 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <button onclick="reorder('${o.id}')" class="text-xs px-3.5 py-2 rounded-xl border border-[var(--border)] font-bold hover:border-[#0d9488] btn-press">إعادة الطلب</button>
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="${buildOrderWhatsAppUrl(o)}" target="_blank" rel="noopener" class="text-xs px-3.5 py-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold flex items-center gap-1.5 btn-press">
+                  <span>إرسال عبر واتساب</span>
+                </a>
+                <button onclick="reorder('${o.id}')" class="text-xs px-3.5 py-2 rounded-xl border border-[var(--border)] font-bold hover:border-[#0d9488] btn-press">إعادة الطلب</button>
+              </div>
               ${o.statusStep < 4 ? `<button onclick="advanceOrderStatus('${o.id}')" class="text-xs px-3.5 py-2 rounded-xl brand-soft font-bold btn-press">تحديث الحالة (معاينة)</button>` : `<span class="text-xs font-bold text-emerald-600">مكتمل ✓</span>`}
             </div>
           </div>
